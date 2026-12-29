@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 root = Path(__file__).parent
-schemes = json.loads((root / "schemes.json").read_text())
+schemes = json.loads((root / "schemes.json").read_text(encoding="utf-8"))
 app = FastAPI(title="GramAI")
 menus = {
     "en": "Namaste! Press 1 for farmer support, 2 for cooking gas or 3 for a bank account. Press 4 for documents, 5 to apply or 0 for this menu.",
