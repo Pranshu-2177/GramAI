@@ -1,3 +1,7 @@
+import os
+import json
+from unittest.mock import patch
+import httpx
 import unittest
 from fastapi.testclient import TestClient
 from main import app
@@ -9,6 +13,7 @@ def send(question, lang="en", topic=None):
     response.raise_for_status()
     return response.json()
 
+@patch.dict(os.environ, GEMINI_API_KEY="")
 class CallTests(unittest.TestCase):
     def test_topics(self):
         for lang, terms in (("en",["farmer","gas","bank"]),("hi",["किसान","गैस","बैंक"]),("gu",["ખેડૂત","ગેસ","બેંક"])):
@@ -32,5 +37,51 @@ class CallTests(unittest.TestCase):
         self.assertIsNone(send("4")["topic"])
 
     def test_validation(self):
-        for changes in [dict(question=""),dict(question="x"*301),dict(lang="fr"),dict(topic=7)]:
+        for changes in [dict(question=""),dict(question="x"*301),dict(lang="fr"),dict(topic=11)]:
             self.assertEqual(client.post("/api/ask",json={"lang":"en","question":"1",**changes}).status_code,422)
+
+    def test_more_menu(self):
+        for lang in ["en","hi","gu"]:
+            self.assertTrue(send("*",lang)["more"])
+            for n in range(1,8):
+                data = client.post("/api/ask", json={"question":str(n),"lang":lang,"more":True}).json()
+                self.assertEqual(data["topic"],n+3)
+                self.assertIn(".gov.in/",data["url"])
+                for key in ("4", "5"):
+                    self.assertEqual(send(key,lang,n+3)["topic"],n+3)
+        self.assertEqual(send("I am a farmer looking for a pension")["topic"],4)
+        self.assertEqual(send("फसल बीमा","hi")["topic"],5)
+        self.assertEqual(send("ટપક સિંચાઈ","gu")["topic"],7)
+
+
+def response(topic, answer):
+    obj = json.dumps({"topic":topic,"answer":answer})
+    return httpx.Response(200,json={"candidates":[{"finishReason":"STOP","content":{"parts":[{"text":obj}]}}]})
+
+
+@patch.dict(os.environ, GEMINI_API_KEY="test-only", GEMINI_MODEL="gemini-test")
+@patch("assistant_api.httpx.post")
+class GeminiTests(unittest.TestCase):
+    def test_retrieval(self, post):
+        post.return_value = response(4,"Ask a Common Service Centre about your pension.")
+        result = client.post("/api/ask",json={"lang":"en","question":"How do I apply?",
+                          "topic":4,"history":["I am a small farmer","123456789012"]}).json()
+        self.assertEqual(result["engine"],"gemini")
+        payload = json.loads(post.call_args.kwargs["json"]["contents"][0]["parts"][0]["text"])
+        self.assertEqual([r["topic"] for r in payload["records"]],[4])
+        self.assertEqual(payload["recent_questions"],["I am a small farmer"])
+        self.assertNotIn("test-only",str(result))
+
+    def test_fallback(self, post):
+        for item in [httpx.Response(429),response(9,"Wrong source"),response(1,"Get 99999"),httpx.Response(200,text="broken")]:
+            post.return_value=item
+            data=send("farmer")
+            self.assertEqual(data["engine"],"fallback")
+            self.assertEqual(data["topic"],1)
+        post.side_effect=httpx.ReadTimeout("timeout")
+        self.assertEqual(send("gas")["engine"],"fallback")
+
+    def test_no_external_call(self, post):
+        for question in ["1","4","0","*","my ID is 1234 5678 9012"]:
+            send(question)
+        post.assert_not_called()

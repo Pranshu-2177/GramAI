@@ -1,17 +1,202 @@
 [
- {"name":"PM-KISAN","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2002012",
- "terms":"farm farmer farmers farming agriculture kisan किसान किसानों खेती ખેડૂત ખેડૂતો ખેતી",
- "en":["PM-KISAN provides eligible landholding farmer families ₹6,000 a year in three equal instalments. Exclusions apply. Ask your local agriculture office to check your eligibility.","Ask the agriculture office which land records, identity and bank documents are needed in your state.","Ask your local agriculture office for help with new farmer registration and verification."],
- "hi":["पीएम किसान में पात्र भूमिधारक किसान परिवारों को साल में तीन बराबर किस्तों में 6,000 रुपये मिलते हैं। कुछ परिवार पात्र नहीं हैं। कृषि कार्यालय से पुष्टि करें।","कृषि कार्यालय से पूछें कि जमीन, पहचान और बैंक के कौन से कागज़ चाहिए।","नए किसान के पंजीकरण और सत्यापन के लिए कृषि कार्यालय से मदद लें।"],
- "gu":["પીએમ કિસાન હેઠળ પાત્ર જમીનધારક ખેડૂત પરિવારોને વર્ષે ત્રણ સરખા હપ્તામાં 6,000 રૂપિયા મળે છે. કેટલાક પરિવારો બાકાત છે. કૃષિ કચેરીમાં ખાતરી કરો.","જમીન, ઓળખ અને બેંકના કયા દસ્તાવેજો જરૂરી છે તે કૃષિ કચેરીમાં પૂછો.","નવા ખેડૂતની નોંધણી અને ચકાસણી માટે કૃષિ કચેરીની મદદ લો."]},
- {"name":"PM Ujjwala","url":"https://www.pmuy.gov.in/ujjwala2.html",
- "terms":"gas cooking cylinder lpg ujjwala pmuy गैस उज्ज्वला सिलेंडर ગેસ ઉજ્જવલા સિલિન્ડર",
- "en":["Ujjwala helps women aged 18 or older from poor households get a cooking gas connection. The household must have no existing LPG connection and must submit a deprivation declaration.","Prepare a KYC form, Aadhaar copies for the applicant and listed adults, family composition proof, bank proof and a deprivation declaration. Bring address proof if your address differs. Migrants can ask about self-declaration.","Visit a participating LPG distributor for the Ujjwala form or apply through the official portal."],
- "hi":["उज्ज्वला गरीब परिवार की 18 साल या उससे बड़ी महिला को गैस कनेक्शन लेने में मदद करती है। घर में पहले से एलपीजी कनेक्शन नहीं होना चाहिए। गरीबी की घोषणा देनी होगी।","केवाईसी फॉर्म, आवेदक और सूची में शामिल वयस्कों के आधार की प्रतियां, परिवार और बैंक का प्रमाण और गरीबी की घोषणा लाएं। पता अलग हो तो पते का प्रमाण लाएं।","उज्ज्वला के लिए गैस एजेंसी से फॉर्म लें या सरकारी पोर्टल से आवेदन करें।"],
- "gu":["ઉજ્જવલા ગરીબ પરિવારની 18 વર્ષ કે તેથી મોટી મહિલાને ગેસ કનેક્શન મેળવવામાં મદદ કરે છે. ઘરમાં પહેલેથી એલપીજી કનેક્શન ન હોવું જોઈએ. ગરીબીનું ઘોષણાપત્ર આપવું પડે છે.","કેવાયસી ફોર્મ, અરજદાર અને યાદીના પુખ્ત સભ્યોના આધારની નકલ, પરિવાર અને બેંકના પુરાવા અને ગરીબીનું ઘોષણાપત્ર લાવો. સરનામું અલગ હોય તો તેનો પુરાવો લાવો.","ઉજ્જવલા માટે ગેસ એજન્સીમાંથી ફોર્મ લો અથવા સરકારી પોર્ટલ પર અરજી કરો."]},
- {"name":"PM Jan Dhan","url":"https://pmjdy.gov.in/scheme",
- "terms":"bank banking account savings jandhan dhan pmjdy बैंक खाता जनधन धन બેંક ખાતું જનધન ધન",
- "en":["Jan Dhan offers a basic savings account to people without another bank account. There is no minimum balance requirement.","Ask the bank or Bank Mitra which identity and address documents they accept for your situation.","Visit a bank branch or Bank Mitra outlet and ask to open a Jan Dhan account."],
- "hi":["जन धन उन लोगों के लिए बचत खाता है जिनका कोई और बैंक खाता नहीं है। न्यूनतम राशि रखना ज़रूरी नहीं है।","बैंक या बैंक मित्र से पूछें कि पहचान और पते के कौन से प्रमाण स्वीकार होंगे।","बैंक शाखा या बैंक मित्र के पास जाकर जन धन खाता खोलने के लिए कहें।"],
- "gu":["જન ધન એવા લોકો માટે બચત ખાતું છે જેમનું બીજું કોઈ બેંક ખાતું નથી. લઘુતમ બેલેન્સ રાખવું જરૂરી નથી.","બેંક અથવા બેંક મિત્રને પૂછો કે ઓળખ અને સરનામાના કયા પુરાવા સ્વીકારશે.","બેંક શાખા અથવા બેંક મિત્ર પાસે જઈને જન ધન ખાતું ખોલાવવા કહો."]}
+  {
+    "name": "PM-KISAN",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2002012",
+    "terms": "farm farmer farmers farming agriculture kisan किसान किसानों खेती ખેડૂત ખેડૂતો ખેતી",
+    "en": [
+      "PM-KISAN provides eligible landholding farmer families ₹6,000 a year in three equal instalments. Exclusions apply. Ask your local agriculture office to check your eligibility.",
+      "Ask the agriculture office which land records, identity and bank documents are needed in your state.",
+      "Ask your local agriculture office for help with new farmer registration and verification."
+    ],
+    "hi": [
+      "पीएम किसान में पात्र भूमिधारक किसान परिवारों को साल में तीन बराबर किस्तों में 6,000 रुपये मिलते हैं। कुछ परिवार पात्र नहीं हैं। कृषि कार्यालय से पुष्टि करें।",
+      "कृषि कार्यालय से पूछें कि जमीन, पहचान और बैंक के कौन से कागज़ चाहिए।",
+      "नए किसान के पंजीकरण और सत्यापन के लिए कृषि कार्यालय से मदद लें।"
+    ],
+    "gu": [
+      "પીએમ કિસાન હેઠળ પાત્ર જમીનધારક ખેડૂત પરિવારોને વર્ષે ત્રણ સરખા હપ્તામાં 6,000 રૂપિયા મળે છે. કેટલાક પરિવારો બાકાત છે. કૃષિ કચેરીમાં ખાતરી કરો.",
+      "જમીન, ઓળખ અને બેંકના કયા દસ્તાવેજો જરૂરી છે તે કૃષિ કચેરીમાં પૂછો.",
+      "નવા ખેડૂતની નોંધણી અને ચકાસણી માટે કૃષિ કચેરીની મદદ લો."
+    ]
+  },
+  {
+    "name": "PM Ujjwala",
+    "url": "https://www.pmuy.gov.in/ujjwala2.html",
+    "terms": "gas cooking cylinder lpg ujjwala pmuy गैस उज्ज्वला सिलेंडर ગેસ ઉજ્જવલા સિલિન્ડર",
+    "en": [
+      "Ujjwala helps women aged 18 or older from poor households get a cooking gas connection. The household must have no existing LPG connection and must submit a deprivation declaration.",
+      "Prepare a KYC form, Aadhaar copies for the applicant and listed adults, family composition proof, bank proof and a deprivation declaration. Bring address proof if your address differs. Migrants can ask about self-declaration.",
+      "Visit a participating LPG distributor for the Ujjwala form or apply through the official portal."
+    ],
+    "hi": [
+      "उज्ज्वला गरीब परिवार की 18 साल या उससे बड़ी महिला को गैस कनेक्शन लेने में मदद करती है। घर में पहले से एलपीजी कनेक्शन नहीं होना चाहिए। गरीबी की घोषणा देनी होगी।",
+      "केवाईसी फॉर्म, आवेदक और सूची में शामिल वयस्कों के आधार की प्रतियां, परिवार और बैंक का प्रमाण और गरीबी की घोषणा लाएं। पता अलग हो तो पते का प्रमाण लाएं।",
+      "उज्ज्वला के लिए गैस एजेंसी से फॉर्म लें या सरकारी पोर्टल से आवेदन करें।"
+    ],
+    "gu": [
+      "ઉજ્જવલા ગરીબ પરિવારની 18 વર્ષ કે તેથી મોટી મહિલાને ગેસ કનેક્શન મેળવવામાં મદદ કરે છે. ઘરમાં પહેલેથી એલપીજી કનેક્શન ન હોવું જોઈએ. ગરીબીનું ઘોષણાપત્ર આપવું પડે છે.",
+      "કેવાયસી ફોર્મ, અરજદાર અને યાદીના પુખ્ત સભ્યોના આધારની નકલ, પરિવાર અને બેંકના પુરાવા અને ગરીબીનું ઘોષણાપત્ર લાવો. સરનામું અલગ હોય તો તેનો પુરાવો લાવો.",
+      "ઉજ્જવલા માટે ગેસ એજન્સીમાંથી ફોર્મ લો અથવા સરકારી પોર્ટલ પર અરજી કરો."
+    ]
+  },
+  {
+    "name": "PM Jan Dhan",
+    "url": "https://pmjdy.gov.in/scheme",
+    "terms": "bank banking account savings jandhan dhan pmjdy बैंक खाता जनधन धन બેંક ખાતું જનધન ધન",
+    "en": [
+      "Jan Dhan offers a basic savings account to people without another bank account. There is no minimum balance requirement.",
+      "Ask the bank or Bank Mitra which identity and address documents they accept for your situation.",
+      "Visit a bank branch or Bank Mitra outlet and ask to open a Jan Dhan account."
+    ],
+    "hi": [
+      "जन धन उन लोगों के लिए बचत खाता है जिनका कोई और बैंक खाता नहीं है। न्यूनतम राशि रखना ज़रूरी नहीं है।",
+      "बैंक या बैंक मित्र से पूछें कि पहचान और पते के कौन से प्रमाण स्वीकार होंगे।",
+      "बैंक शाखा या बैंक मित्र के पास जाकर जन धन खाता खोलने के लिए कहें।"
+    ],
+    "gu": [
+      "જન ધન એવા લોકો માટે બચત ખાતું છે જેમનું બીજું કોઈ બેંક ખાતું નથી. લઘુતમ બેલેન્સ રાખવું જરૂરી નથી.",
+      "બેંક અથવા બેંક મિત્રને પૂછો કે ઓળખ અને સરનામાના કયા પુરાવા સ્વીકારશે.",
+      "બેંક શાખા અથવા બેંક મિત્ર પાસે જઈને જન ધન ખાતું ખોલાવવા કહો."
+    ]
+  },
+  {
+    "name": "PM Kisan MaanDhan",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2002012",
+    "terms": "pension retirement maandhan kmy pmkmy पेंशन मानधन પેન્શન પેંશન માનધન",
+    "en": [
+      "PM Kisan MaanDhan is a contributory pension for eligible small and marginal farmers joining at ages 18–40. Subject to exclusions and contributions, the pension is ₹3,000 monthly from age 60.",
+      "Ask a Common Service Centre which age, landholding and bank records to bring.",
+      "Visit a Common Service Centre to check exclusions, monthly contributions and enrolment."
+    ],
+    "hi": [
+      "पीएम किसान मानधन में पात्र छोटे और सीमांत किसान 18 से 40 वर्ष की आयु में जुड़ सकते हैं। अंशदान और अन्य शर्तों के अधीन 60 वर्ष से हर महीने 3,000 रुपये पेंशन मिलती है।",
+      "जन सेवा केंद्र से आयु, जमीन और बैंक के जरूरी प्रमाण पूछें।",
+      "जन सेवा केंद्र में पात्रता, मासिक अंशदान और पंजीकरण की जानकारी लें।"
+    ],
+    "gu": [
+      "પીએમ કિસાન માનધનમાં પાત્ર નાના અને સીમાંત ખેડૂતો 18 થી 40 વર્ષની ઉંમરે જોડાઈ શકે છે. ફાળો અને અન્ય શરતોને આધીન 60 વર્ષથી દર મહિને 3,000 રૂપિયા પેન્શન મળે છે.",
+      "જન સેવા કેન્દ્રમાં ઉંમર, જમીન અને બેંકના જરૂરી પુરાવા વિશે પૂછો.",
+      "જન સેવા કેન્દ્રમાં પાત્રતા, માસિક ફાળો અને નોંધણી વિશે પૂછો."
+    ]
+  },
+  {
+    "name": "PM Fasal Bima Yojana",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2002012",
+    "terms": "pmfby crop crops insurance flood hail drought fasal bima फसल बीमा बाढ़ सूखा પાક વીમો વીમા વરસાદ પૂર",
+    "en": [
+      "PM Fasal Bima Yojana offers farmers insurance against covered natural crop losses. Check your crop, area and season before enrolling. A payout is not guaranteed.",
+      "Ask your bank which crop, sowing, land or tenancy and bank records apply.",
+      "Ask the agriculture office about notified crops, enrolment dates and where to report a loss promptly."
+    ],
+    "hi": [
+      "पीएम फसल बीमा योजना में किसानों को तय प्राकृतिक जोखिमों से फसल नुकसान का बीमा मिलता है। फसल, क्षेत्र और मौसम की पुष्टि करें। भुगतान की गारंटी नहीं है।",
+      "बैंक से फसल, बुवाई, जमीन या पट्टे और खाते के जरूरी प्रमाण पूछें।",
+      "कृषि कार्यालय से अधिसूचित फसल, अंतिम तारीख और नुकसान की तुरंत सूचना देने की प्रक्रिया पूछें।"
+    ],
+    "gu": [
+      "પીએમ ફસલ બીમા યોજનામાં ખેડૂતોને નિર્ધારિત કુદરતી જોખમોથી પાકના નુકસાન માટે વીમો મળે છે. પાક, વિસ્તાર અને મોસમની ખાતરી કરો. ચુકવણીની ખાતરી નથી.",
+      "બેંકમાં પાક, વાવણી, જમીન અથવા ભાડાપટ્ટા અને ખાતાના જરૂરી પુરાવા પૂછો.",
+      "કૃષિ કચેરીમાં માન્ય પાક, છેલ્લી તારીખ અને નુકસાનની તાત્કાલિક જાણ કરવાની રીત પૂછો."
+    ]
+  },
+  {
+    "name": "Soil Health Card",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2002012",
+    "terms": "shc soil nutrient nutrients fertiliser fertilizer मिट्टी मृदा खाद માટી ખાતર જમીનની",
+    "en": [
+      "A Soil Health Card reports soil nutrients and recommends nutrient doses for your field.",
+      "Ask the testing centre what plot details and sample labels to provide.",
+      "Ask your agriculture office where to get soil tested and how to collect a sample."
+    ],
+    "hi": [
+      "मृदा स्वास्थ्य कार्ड खेत की मिट्टी के पोषक तत्व और उनकी सुझाई गई मात्रा बताता है।",
+      "जांच केंद्र से खेत की जानकारी और नमूने पर जरूरी विवरण पूछें।",
+      "कृषि कार्यालय से मिट्टी जांच का स्थान और नमूना लेने की विधि पूछें।"
+    ],
+    "gu": [
+      "સોઇલ હેલ્થ કાર્ડ માટીના પોષક તત્ત્વો અને તેમની ભલામણ કરેલી માત્રા જણાવે છે.",
+      "પરીક્ષણ કેન્દ્રમાં ખેતર અને નમૂના પર લખવાની વિગતો પૂછો.",
+      "કૃષિ કચેરીમાં માટી તપાસનું સ્થળ અને નમૂનો લેવાની રીત પૂછો."
+    ]
+  },
+  {
+    "name": "Per Drop More Crop",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2002012",
+    "terms": "pdmc drip sprinkler irrigation water सिंचाई पानी ड्रिप સિંચાઈ ટપક પાણી",
+    "en": [
+      "Per Drop More Crop promotes drip and sprinkler irrigation to help farmers save water. Local assistance varies.",
+      "Ask about land, water source and equipment quotation requirements.",
+      "Check with the district agriculture office about local enrolment before buying equipment."
+    ],
+    "hi": [
+      "पर ड्रॉप मोर क्रॉप पानी बचाने के लिए ड्रिप और फव्वारा सिंचाई को बढ़ावा देती है। स्थानीय सहायता अलग हो सकती है।",
+      "जमीन, पानी के स्रोत और उपकरण के मूल्य प्रस्ताव के बारे में पूछें।",
+      "उपकरण खरीदने से पहले जिला कृषि कार्यालय में पंजीकरण की जानकारी लें।"
+    ],
+    "gu": [
+      "પર ડ્રોપ મોર ક્રોપ પાણી બચાવવા ટપક અને ફુવારા સિંચાઈને પ્રોત્સાહન આપે છે. સ્થાનિક સહાય બદલાય છે.",
+      "જમીન, પાણીના સ્ત્રોત અને સાધનના ભાવપત્રકની જરૂરિયાત પૂછો.",
+      "સાધન ખરીદતાં પહેલાં જિલ્લા કૃષિ કચેરીમાં નોંધણી વિશે પૂછો."
+    ]
+  },
+  {
+    "name": "Paramparagat Krishi Vikas Yojana",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2002012",
+    "terms": "pkvy organic जैविक સજીવ જૈવિક ઓર્ગેનિક",
+    "en": [
+      "PKVY supports organic farming through groups of farmers working in clusters.",
+      "Ask the local group about member lists and field records.",
+      "Ask the agriculture office whether a local organic farming cluster is accepting members."
+    ],
+    "hi": [
+      "परंपरागत कृषि विकास योजना किसान समूहों के माध्यम से जैविक खेती में सहायता करती है।",
+      "समूह से सदस्य सूची और खेत के रिकॉर्ड के बारे में पूछें।",
+      "कृषि कार्यालय से पूछें कि स्थानीय जैविक खेती समूह नए सदस्य ले रहा है या नहीं।"
+    ],
+    "gu": [
+      "પરંપરાગત કૃષિ વિકાસ યોજના ખેડૂત જૂથો દ્વારા સજીવ ખેતીમાં મદદ કરે છે.",
+      "જૂથને સભ્ય યાદી અને ખેતરના રેકોર્ડ વિશે પૂછો.",
+      "કૃષિ કચેરીમાં પૂછો કે સ્થાનિક સજીવ ખેતી જૂથ નવા સભ્યો સ્વીકારે છે કે નહીં."
+    ]
+  },
+  {
+    "name": "National Beekeeping and Honey Mission",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2002012",
+    "terms": "nbhm bees bee honey beekeeping शहद मधुमक्खी मधुमक्खियों મધ મધમાખી મધમાખીપાલન",
+    "en": [
+      "The National Beekeeping and Honey Mission promotes scientific beekeeping. Ask which activities are supported locally.",
+      "Check if your activity needs a project plan, training records or group documents.",
+      "Ask the horticulture office which local agency handles beekeeping proposals."
+    ],
+    "hi": [
+      "राष्ट्रीय मधुमक्खी पालन और शहद मिशन वैज्ञानिक मधुमक्खी पालन को बढ़ावा देता है। स्थानीय गतिविधियों की पुष्टि करें।",
+      "पूछें कि परियोजना योजना, प्रशिक्षण या समूह के कागज चाहिए या नहीं।",
+      "बागवानी कार्यालय से पूछें कि मधुमक्खी पालन के प्रस्ताव कहाँ जमा होते हैं।"
+    ],
+    "gu": [
+      "રાષ્ટ્રીય મધમાખીપાલન અને મધ મિશન વૈજ્ઞાનિક મધમાખીપાલનને પ્રોત્સાહન આપે છે. સ્થાનિક પ્રવૃત્તિઓની ખાતરી કરો.",
+      "પ્રોજેક્ટ યોજના, તાલીમ કે જૂથના દસ્તાવેજો જરૂરી છે કે નહીં તે પૂછો.",
+      "બાગાયત કચેરીમાં મધમાખીપાલનનો પ્રસ્તાવ ક્યાં આપવો તે પૂછો."
+    ]
+  },
+  {
+    "name": "National Agriculture Market (e-NAM)",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2002012",
+    "terms": "enam mandi market sell selling prices मंडी बाजार बेचना बेचें બજાર વેચવા વેચાણ મંડી",
+    "en": [
+      "e-NAM links participating agricultural markets for online trade and price discovery. It does not guarantee a sale price.",
+      "Ask the mandi desk about identity, bank and produce details for registration.",
+      "Ask a participating mandi for assisted registration and check whether your produce is traded there."
+    ],
+    "hi": [
+      "ई नाम कृषि मंडियों को ऑनलाइन व्यापार और भाव की जानकारी के लिए जोड़ता है। बिक्री मूल्य की गारंटी नहीं है।",
+      "मंडी में पंजीकरण के लिए पहचान, बैंक और उपज का जरूरी विवरण पूछें।",
+      "जुड़ी हुई मंडी में पंजीकरण की मदद लें और अपनी उपज के व्यापार की पुष्टि करें।"
+    ],
+    "gu": [
+      "ઈ નામ ખેત બજારોને ઓનલાઈન વેપાર અને ભાવની માહિતી માટે જોડે છે. વેચાણ ભાવની ખાતરી નથી.",
+      "મંડીમાં નોંધણી માટે ઓળખ, બેંક અને ઉપજની જરૂરી વિગતો પૂછો.",
+      "જોડાયેલી મંડીમાં નોંધણીની મદદ લો અને તમારી ઉપજનો વેપાર થાય છે કે નહીં તે પૂછો."
+    ]
+  }
 ]

@@ -13,6 +13,7 @@ const speech=window.speechSynthesis
 const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
 function App(){
  const [lang,L]=useState('en'), [active,A]=useState(false), [log,H]=useState([]), [topic,T]=useState(null),[draft,D]=useState(''),[busy,B]=useState(false),[seconds,S]=useState(0),[notice,N]=useState(''),[listening,M]=useState(false),[sound,V]=useState(true)
+ const [more,setMore]=useState(false)
  const rec=useRef(), chat=useRef(), guide=useRef(), serial=useRef(0), voiceId=useRef(0)
  const t=copy[lang], locale=lang+'-IN'
  useEffect(()=>{if(active){const timer=setInterval(()=>S(s=>s+1),1000);return()=>clearInterval(timer)}},[active])
@@ -32,7 +33,7 @@ function App(){
   speech.speak(u)
  }
  function end(clear=false){
-  serial.current++;stopMic();quiet();A(false);B(false);T(null);N('');D('')
+  serial.current++;stopMic();quiet();A(false);setMore(false);B(false);T(null);N('');D('')
   if(clear){H([]);S(0)}
  }
  async function ask(question,label=question){
@@ -42,11 +43,12 @@ function App(){
   if(!active){S(0);A(true)}
   H(old=>[...(active?old:[]),...(label?[{user:true,answer:label}]:[])])
   try{
-   const res=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang,question,topic}),signal:AbortSignal.timeout(10000)})
+   const history=active && topic ? log.filter(m=>m.user&&!/^[0-9*#]+$/.test(m.answer)).slice(-3).map(m=>m.answer) : []
+   const res=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang,question,topic,more,history}),signal:AbortSignal.timeout(22000)})
    if(!res.ok)throw Error()
    const data=await res.json()
    if(id!==serial.current)return
-   H(old=>[...old,data]);T(data.topic)
+   H(old=>[...old,data]);T(data.topic);setMore(Boolean(data.more))
    if(sound)speak(data.answer)
    if(window.innerWidth<=780 && chat.current.getBoundingClientRect().top>window.innerHeight-160) chat.current.scrollIntoView({block:'center'})
   }catch{if(id===serial.current)N('Could not reach the assistant. Check FastAPI and try again.')}
@@ -81,17 +83,18 @@ function App(){
  <article className="conversation">
  <div className="bar flex items-center justify-between"><h2 className="flex items-center gap-3"><MessageSquareText size={21}/>Conversation</h2><button onClick={()=>end(true)} disabled={!log.length&&!draft&&!notice&&!active}><RotateCcw size={16}/>Reset</button></div>
  <div className="body" ref={chat} aria-live="polite" lang={lang}>
- {!log.length&&!busy?<div className="empty"><div className="wave"><AudioLines size={30}/></div><h3>{['Namaste! I’m GramAI.','नमस्ते! मैं ग्राम एआई हूँ।','નમસ્તે! હું ગ્રામ એઆઈ છું.'][Object.keys(copy).indexOf(lang)]}</h3><p>{t[7]}</p></div>:log.map((m,i)=><div key={i} className={m.user?'user bubble':'bubble'}><b>{m.user?'You':'GramAI'}</b>{m.answer}{m.url&&<a href={m.url} target="_blank" rel="noreferrer">{m.name} · Official source <ArrowUpRight size={14}/></a>}</div>)}
+ {!log.length&&!busy?<div className="empty"><div className="wave"><AudioLines size={30}/></div><h3>{['Namaste! I’m GramAI.','नमस्ते! मैं ग्राम एआई हूँ।','નમસ્તે! હું ગ્રામ એઆઈ છું.'][Object.keys(copy).indexOf(lang)]}</h3><p>{t[7]}</p></div>:log.map((m,i)=><div key={i} className={m.user?'user bubble':'bubble'}><b>{m.user?'You':m.engine==='gemini'?'GramAI · Gemini':m.engine==='fallback'?'GramAI · Gemini unavailable · Local guide':'GramAI · Local guide'}</b>{m.answer}{m.url&&<a href={m.url} target="_blank" rel="noreferrer">{m.name} · Official source <ArrowUpRight size={14}/></a>}</div>)}
  {busy&&<p>Connecting…</p>}
  </div>
- <div className="options"><div className="label">{topic?'FOLLOW-UP QUESTIONS':'TRY A QUESTION'}</div>
- {(topic?[4,5]:[1,2,3]).map(n=>{const Icon=[null,Wheat,Flame,Landmark][n];return <button key={n} disabled={busy} onClick={()=>ask(String(n),t[n])}>{Icon&&<span><Icon size={18}/></span>}{t[n]}<ArrowUpRight size={17}/></button>})}</div>
+ <div className="options"><div className="flex items-center justify-between"><div className="label">{more?'USE THE KEYPAD':topic?'FOLLOW-UP QUESTIONS':'TRY A QUESTION'}</div>
+ <button className="more" disabled={busy} onClick={()=>ask(more?'0':'*')}>{more?{en:'0 Main menu',hi:'0 मुख्य मेनू',gu:'0 મુખ્ય મેનુ'}[lang]:{en:'✳ More schemes',hi:'✳ और योजनाएँ',gu:'✳ વધુ યોજનાઓ'}[lang]}</button></div>
+ {!more&&(topic?[4,5]:[1,2,3]).map(n=>{const Icon=[null,Wheat,Flame,Landmark][n];return <button key={n} disabled={busy} onClick={()=>ask(String(n),t[n])}>{Icon&&<span><Icon size={18}/></span>}{t[n]}<ArrowUpRight size={17}/></button>})}</div>
  {notice&&<p role="alert">{notice}</p>}
  <form onSubmit={e=>{e.preventDefault();ask(draft)}}><button type="button" aria-label="Microphone" disabled={busy} className={listening?'live':''} onClick={microphone}><Mic size={21}/></button><input value={draft} maxLength={300} onChange={e=>D(e.target.value)} placeholder={listening?'Listening…':t[6]}/><button aria-label="Send" disabled={busy||!draft.trim()}><Send size={18}/></button></form>
  </article></div>
- <footer><ShieldCheck size={16}/>Simulator only. No real calls or SMS. Avoid sharing personal details.</footer>
+ <footer><ShieldCheck size={16}/>Free-text and voice questions may go to Gemini. Avoid personal details. Keypad answers stay local.</footer>
  </main>
- <dialog ref={guide}><button aria-label="Close" onClick={()=>guide.current.close()}><X/></button><h2>How it works</h2><p>Choose a language and press Start call. Selecting a question, typing or pressing a key also starts a session. Switching languages clears the call.</p><p>1 · PM-KISAN<br/>2 · Ujjwala<br/>3 · Jan Dhan<br/>4 · Documents for the selected scheme<br/>5 · How to apply<br/>0 · Main menu</p><p>The microphone and voice depend on browser support. Your browser may send speech to its provider. This demo uses preset answers. Confirm current rules with the relevant office.</p></dialog>
+ <dialog ref={guide}><button aria-label="Close" onClick={()=>guide.current.close()}><X/></button><h2>How it works</h2><p>Choose a language and press Start call. Selecting a question, typing or pressing a key also starts a session. Switching languages clears the call.</p><p>1 · PM-KISAN<br/>2 · Ujjwala<br/>3 · Jan Dhan<br/>4 · Documents for the selected scheme<br/>5 · How to apply<br/>* · Seven more schemes, then choose 1–7<br/>0 · Main menu</p><p>The microphone and voice depend on browser support. Your browser may send speech to its provider. Gemini may receive your question and up to three earlier questions. Keypad answers use the local guide. AI can make mistakes. Confirm current rules with the relevant office.</p></dialog>
  </>
 }
 createRoot(document.getElementById('root')).render(<App/>)
