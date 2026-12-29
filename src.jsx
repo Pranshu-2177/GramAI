@@ -1,0 +1,97 @@
+import React,{useEffect,useState,useRef} from 'react'
+import {createRoot} from 'react-dom/client'
+import {Sprout, Phone, PhoneOff, Volume2, VolumeX, Mic, Send, ArrowUpRight, MessageSquareText, RotateCcw, Wheat, Flame, Landmark, AudioLines, CircleHelp, X, Languages, ShieldCheck} from 'lucide-react'
+import '@fontsource-variable/dm-sans'
+import './style.css'
+
+const copy={
+ en:['English','I’m a farmer. What support can I get?','How do I get a cooking gas connection?','Can I open a zero-balance bank account?','What documents do I need?','How do I apply?','Type your question…','Choose a question below or start a call to hear the menu.'],
+ hi:['हिन्दी','मैं किसान हूँ। मुझे क्या सहायता मिलेगी?','गैस कनेक्शन कैसे मिलेगा?','बिना पैसे के बैंक खाता खोल सकता हूँ?','कौन से दस्तावेज़ चाहिए?','आवेदन कैसे करें?','अपना सवाल लिखें…','नीचे सवाल चुनें या मेनू सुनने के लिए कॉल शुरू करें।'],
+ gu:['ગુજરાતી','હું ખેડૂત છું. મને શું સહાય મળશે?','ગેસ કનેક્શન કેવી રીતે મળે?','શું હું ઝીરો બેલેન્સ ખાતું ખોલી શકું?','કયા દસ્તાવેજો જોઈએ?','અરજી કેવી રીતે કરવી?','તમારો પ્રશ્ન લખો…','નીચે પ્રશ્ન પસંદ કરો અથવા મેનુ સાંભળવા કૉલ શરૂ કરો.']
+}
+const speech=window.speechSynthesis
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
+function App(){
+ const [lang,L]=useState('en'), [active,A]=useState(false), [log,H]=useState([]), [topic,T]=useState(null),[draft,D]=useState(''),[busy,B]=useState(false),[seconds,S]=useState(0),[notice,N]=useState(''),[listening,M]=useState(false),[sound,V]=useState(true)
+ const rec=useRef(), chat=useRef(), guide=useRef(), serial=useRef(0), voiceId=useRef(0)
+ const t=copy[lang], locale=lang+'-IN'
+ useEffect(()=>{if(active){const timer=setInterval(()=>S(s=>s+1),1000);return()=>clearInterval(timer)}},[active])
+ useEffect(()=>{chat.current.scrollTop=chat.current.scrollHeight},[log,busy])
+ function stopMic(){const r=rec.current;rec.current=null;r?.abort();M(false)}
+ function quiet(){voiceId.current++;speech?.cancel()}
+ function speak(answer){
+  quiet()
+  if(!speech)return N('Audio unavailable. Read the conversation below.')
+  const id=voiceId.current
+  const u=new SpeechSynthesisUtterance(answer)
+  const voices=speech.getVoices()
+  const voice=voices.find(v=>v.lang===locale)||voices.find(v=>v.lang.startsWith(lang))
+  if(voices.length&&!voice)return N('No matching voice installed. Text mode is available.')
+  u.lang=locale;if(voice)u.voice=voice
+  u.onerror=()=>{if(id===voiceId.current)N('Voice unavailable. Use text or the keypad.')}
+  speech.speak(u)
+ }
+ function end(clear=false){
+  serial.current++;stopMic();quiet();A(false);B(false);T(null);N('');D('')
+  if(clear){H([]);S(0)}
+ }
+ async function ask(question,label=question){
+  if(!question.trim()||busy)return
+  stopMic();quiet();N('');D('');B(true)
+  const id=++serial.current
+  if(!active){S(0);A(true)}
+  H(old=>[...(active?old:[]),...(label?[{user:true,answer:label}]:[])])
+  try{
+   const res=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang,question,topic}),signal:AbortSignal.timeout(10000)})
+   if(!res.ok)throw Error()
+   const data=await res.json()
+   if(id!==serial.current)return
+   H(old=>[...old,data]);T(data.topic)
+   if(sound)speak(data.answer)
+   if(window.innerWidth<=780 && chat.current.getBoundingClientRect().top>window.innerHeight-160) chat.current.scrollIntoView({block:'center'})
+  }catch{if(id===serial.current)N('Could not reach the assistant. Check FastAPI and try again.')}
+  finally{if(id===serial.current)B(false)}
+ }
+ function microphone(){
+  if(listening)return stopMic()
+  if(!Recognition)return N('Speech recognition unavailable. Type or use the keypad.')
+  quiet();N('')
+  const r=rec.current=new Recognition()
+  r.lang=locale;r.onresult=e=>{if(rec.current===r)ask(e.results[0][0].transcript.slice(0,300))}
+  r.onerror=()=>{if(rec.current===r)N('Could not hear you. Check microphone access or type below.')}
+  r.onend=()=>{if(rec.current===r)stopMic()}
+  try{r.start();M(true)}catch{stopMic();N('Microphone unavailable. Try typing.')}
+ }
+ return <>
+ <header><div className="wrap flex items-center justify-between"><div className="flex items-center gap-3"><span className="brand"><Sprout size={25}/></span><strong>Gram<span>AI</span></strong><small>One Call. Endless Opportunities.</small></div>
+ <button onClick={()=>guide.current.showModal()}><CircleHelp size={18}/>How it works</button></div></header>
+ <main className="wrap">
+ <section className="flex flex-wrap items-center justify-between gap-4"><h1>Call simulator</h1>
+ <div className="flex items-center gap-3"><Languages size={20}/><div className="langs flex">{Object.keys(copy).map(l=><button key={l} aria-pressed={l===lang} onClick={()=>{if(l!==lang){end(true);L(l)}}}>{copy[l][0]}</button>)}</div></div></section>
+ <div className="layout">
+ <article className="phone">
+ <div className="scene">
+ <button aria-label={sound?'Mute voice':'Enable voice'} onClick={()=>{if(sound)quiet();else if(log.length&&!log.at(-1).user)speak(log.at(-1).answer);V(!sound)}}>{sound?<Volume2 size={19}/>:<VolumeX size={19}/>}</button>
+ <h2>GramAI</h2><div className="status"><i className={active?'pulse':''}/>{active?'Connected':log.length?'Call ended':'Ready to call'}</div>
+ <div className="timer">{[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':')}</div>
+ </div>
+ <div className="pad">{[...'123456789*0#'].map((n,i)=><button key={n} disabled={busy} onClick={()=>ask(n)}>{n}<span>{['','ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ','','+',''][i]}</span></button>)}</div>
+ <button className={'call '+(active?'hang':'')} onClick={()=>active?end():ask('0','')}>{active?<PhoneOff size={21}/>:<Phone size={21} fill="currentColor"/>}{active?'End call':'Start call'}</button>
+ </article>
+ <article className="conversation">
+ <div className="bar flex items-center justify-between"><h2 className="flex items-center gap-3"><MessageSquareText size={21}/>Conversation</h2><button onClick={()=>end(true)} disabled={!log.length&&!draft&&!notice&&!active}><RotateCcw size={16}/>Reset</button></div>
+ <div className="body" ref={chat} aria-live="polite" lang={lang}>
+ {!log.length&&!busy?<div className="empty"><div className="wave"><AudioLines size={30}/></div><h3>{['Namaste! I’m GramAI.','नमस्ते! मैं ग्राम एआई हूँ।','નમસ્તે! હું ગ્રામ એઆઈ છું.'][Object.keys(copy).indexOf(lang)]}</h3><p>{t[7]}</p></div>:log.map((m,i)=><div key={i} className={m.user?'user bubble':'bubble'}><b>{m.user?'You':'GramAI'}</b>{m.answer}{m.url&&<a href={m.url} target="_blank" rel="noreferrer">{m.name} · Official source <ArrowUpRight size={14}/></a>}</div>)}
+ {busy&&<p>Connecting…</p>}
+ </div>
+ <div className="options"><div className="label">{topic?'FOLLOW-UP QUESTIONS':'TRY A QUESTION'}</div>
+ {(topic?[4,5]:[1,2,3]).map(n=>{const Icon=[null,Wheat,Flame,Landmark][n];return <button key={n} disabled={busy} onClick={()=>ask(String(n),t[n])}>{Icon&&<span><Icon size={18}/></span>}{t[n]}<ArrowUpRight size={17}/></button>})}</div>
+ {notice&&<p role="alert">{notice}</p>}
+ <form onSubmit={e=>{e.preventDefault();ask(draft)}}><button type="button" aria-label="Microphone" disabled={busy} className={listening?'live':''} onClick={microphone}><Mic size={21}/></button><input value={draft} maxLength={300} onChange={e=>D(e.target.value)} placeholder={listening?'Listening…':t[6]}/><button aria-label="Send" disabled={busy||!draft.trim()}><Send size={18}/></button></form>
+ </article></div>
+ <footer><ShieldCheck size={16}/>Simulator only. No real calls or SMS. Avoid sharing personal details.</footer>
+ </main>
+ <dialog ref={guide}><button aria-label="Close" onClick={()=>guide.current.close()}><X/></button><h2>How it works</h2><p>Choose a language and press Start call. Selecting a question, typing or pressing a key also starts a session. Switching languages clears the call.</p><p>1 · PM-KISAN<br/>2 · Ujjwala<br/>3 · Jan Dhan<br/>4 · Documents for the selected scheme<br/>5 · How to apply<br/>0 · Main menu</p><p>The microphone and voice depend on browser support. Your browser may send speech to its provider. This demo uses preset answers. Confirm current rules with the relevant office.</p></dialog>
+ </>
+}
+createRoot(document.getElementById('root')).render(<App/>)
