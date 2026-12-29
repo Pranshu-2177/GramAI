@@ -85,3 +85,14 @@ class GeminiTests(unittest.TestCase):
         for question in ["1","4","0","*","my ID is 1234 5678 9012"]:
             send(question)
         post.assert_not_called()
+
+    def test_pension_age_and_rupee_format(self, post):
+        question = "I am a 35-year-old small farmer. Is there any pension scheme for me?"
+        for answer in ["At 35, you may qualify for a pension of ₹3000 from age 60.",
+                       "As a 35-year-old small farmer, check the ₹3,000 pension.",
+                       "The pension is ₹३,००० per month."]:
+            post.return_value = response(4, answer)
+            self.assertEqual(send(question)["engine"], "gemini")
+        for answer in ["The pension is ₹35.", "At 38, you may qualify.", "You get ₹3500."]:
+            post.return_value = response(4, answer)
+            self.assertEqual(send(question)["engine"], "fallback")
