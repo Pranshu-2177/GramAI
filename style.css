@@ -73,3 +73,9 @@ section{margin:20px 0}h1{font-size:28px}.langs button{padding:6px 14px}
 @media(max-width:780px){.scene h2{font-size:24px}.timer{margin-top:2px}}
 .options button.more{width:auto;padding:0;min-height:0;margin:0 0 10px;color:var(--green);border:0;font-size:13px;font-weight:650}
 .hands{width:calc(100% - 22px);margin:10px auto 0;border-radius:13px;padding:10px;background:#e4f4ec;color:var(--green)}.hands[aria-pressed=true]{color:#983127;background:#fceae7}
+.micTools{margin:10px 12px 0;text-align:center;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.micTools p,.micTools select{font-size:13px}
+.micTools select{width:100%;padding:6px;border:1px solid var(--line);border-radius:8px}
+.micRow{display:flex;gap:14px;align-items:center}
+.micRow meter{flex:1;min-width:0;height:22px}
+.micTools button{color:var(--green)}
