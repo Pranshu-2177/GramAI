@@ -3,6 +3,7 @@ import re
 import os
 from dotenv import load_dotenv
 from assistant_api import generate
+from voice import router as voice_router
 from pathlib import Path
 from typing import Literal
 
@@ -15,6 +16,7 @@ root = Path(__file__).parent
 load_dotenv(root / ".env")
 schemes = json.loads((root / "schemes.json").read_text(encoding="utf-8"))
 app = FastAPI(title="GramAI")
+app.include_router(voice_router)
 menus = {
     "en": "Namaste! Press 1 for farmer support, 2 for cooking gas or 3 for a bank account. Press 4 for documents, 5 to apply or 0 for this menu.",
     "hi": "नमस्ते! किसान सहायता के लिए 1, गैस के लिए 2 या बैंक खाते के लिए 3 दबाएं। दस्तावेज़ों के लिए 4, आवेदन के लिए 5 और मेनू के लिए 0 दबाएं।",

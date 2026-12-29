@@ -33,3 +33,12 @@ Use fictional examples only. Browser voice services may also process audio remot
 
 ## Data and limitations
 The ten entries summarize [the Agriculture Ministry overview dated 2 February 2024](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2002012), [Ujjwala](https://www.pmuy.gov.in/ujjwala2.html) and [Jan Dhan](https://pmjdy.gov.in/scheme). The star menu covers farmer pensions, crop insurance, soil health, micro-irrigation, organic farming, beekeeping and agricultural markets. Office referrals and suggested records to ask about are general guidance. The catalogue is static. Verify current rules, local availability, deadlines and translations before public use. The simulator cannot decide eligibility, submit applications, place calls or send SMS.
+
+## Hands-free hackathon demo
+Use current Chrome on localhost with internet and your existing Gemini key. Choose a language, click **Hands-free demo**, allow microphone access and wait for **Listening**. Speak one short question and pause for a little over a second. When listening resumes, ask a follow-up. Stop with **Stop hands-free** or **End call**. Recording stops after approximately 18 seconds per question. Use a quiet room.
+
+Example in Gujarati: “મારે ટપક સિંચાઈ માટે કઈ યોજના છે?” Then “કયા દસ્તાવેજો જોઈએ?” The transcript and official source appear alongside the keypad.
+
+This mode sends microphone audio to Gemini for transcription. Obtain consent and use fictional examples. The server processes audio in memory. The selected browser voice reads replies when available. Otherwise the server requests AI speech using GEMINI_TTS_MODEL (default gemini-3.1-flash-tts-preview). Even keypad responses can use online speech when sound is enabled. Account access, latency, price and quotas vary. A voice turn can require three requests. If speech fails, use the single-question mic, typed questions or keypad. Check the terminal for 429 (quota) or 404 (model unavailable). Disable sound to keep keypad use offline.
+
+For a manual relay, answer a consenting teammate's call on speaker near the laptop. Keep the caller in another room. This tests the audio path only. No automatic phone answering, DTMF forwarding or telephone provider is connected.

@@ -72,3 +72,4 @@ section{margin:20px 0}h1{font-size:28px}.langs button{padding:6px 14px}
 .timer{background:#ffffffab;width:64px;border-radius:20px;margin:4px auto 0}
 @media(max-width:780px){.scene h2{font-size:24px}.timer{margin-top:2px}}
 .options button.more{width:auto;padding:0;min-height:0;margin:0 0 10px;color:var(--green);border:0;font-size:13px;font-weight:650}
+.hands{width:calc(100% - 22px);margin:10px auto 0;border-radius:13px;padding:10px;background:#e4f4ec;color:var(--green)}.hands[aria-pressed=true]{color:#983127;background:#fceae7}
